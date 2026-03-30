@@ -1,8 +1,12 @@
 Here we guide you through the basic process of getting SeaSTAR set up and running to analyse data either on a continual basis (e.g. while on a research cruise or while data is being collected from a mooring), or after a deployment when you might want to re-process an entire dataset in one go, or package it for upload to EcoTaxa for annotation.
 
+## A note on updating
+
+SeaSTAR frequently updates, and you should ensure it is updated when starting a new piece of work: `pip install --upgrade seastartool`
+
 ## Process-as-you-go
 
-SeaStar can be used during research cruises to process IFCB data as you go. Ideally, images, blobs and features can be extracted roughly every hour to populate an IFCB Dashboard.
+SeaSTAR can be used during research cruises to process IFCB data as you go. Ideally, images, blobs and features can be extracted roughly every hour to populate an IFCB Dashboard.
 
 The IFCB data should be regularly copied over from the instrument to the ship's server and the backup laptop. You will need to know the path to one of those directories and have write privileges so that you can save the extracted images, blobs and features.
 
@@ -41,6 +45,9 @@ At times you may find it necessary to process an entire dataset all in one go. I
 ## EcoTaxa packaging
 
 For creating EcoTaxa .zip uploads (including images and TSV tables, with complete metadata), use a command such as the following:
+
+
+A filled example for the data structure above would be:
 
 `seastar ifcb_to_ecotaxa -i 2025/D20250810/*.hdr --operator "Sample Operator" --qcdby "Sample Supervisor" --project "Sample Project" --nonull --ship "Sample Ship" --depth 5 -o ecotaxa_upload.zip`
 
