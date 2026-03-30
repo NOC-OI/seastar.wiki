@@ -1,6 +1,6 @@
 Here we guide you through the basic process of getting SeaSTAR set up and running to analyse data either on a continual basis (e.g. while on a research cruise or while data is being collected from a mooring), or after a deployment when you might want to re-process an entire dataset in one go, or package it for upload to EcoTaxa for annotation.
 
-## 1. Process-as-you-go
+## Process-as-you-go
 
 SeaStar can be used during research cruises to process IFCB data as you go. Ideally, images, blobs and features can be extracted roughly every hour to populate an IFCB Dashboard.
 
@@ -11,6 +11,8 @@ Example command line usage for feature extraction:
 `seastar ifcb_v4_features -i ifcbdatadir/*.hdr -o outputdir/`
 
 where `ifcbdatadir` is the directory where the IFCB data is saved, and `outputdir` is the directory where the extracted features will be saved. These can both be the same directory.
+
+### Worked example
 
 Assuming you have some IFCB data in a folder structure along the lines of:
 
@@ -34,15 +36,12 @@ features/
 
 While at sea, you should avoid re-extracting features for the whole dataset each time you run the feature extraction pipeline, as it will waste time and compute resources. In the ideal case, you will only extract features for those samples that have not been analysed yet. This functionality has been incorporated into a shell script (**ADD name of shell script here**)
 
-## 2. Full dataset processing
+At times you may find it necessary to process an entire dataset all in one go. In that case, the process is the same as above, but there is no need to use a script to check for existing files.
 
-At times you may find it necessary to process an entire dataset all in one go. In that case, the process is the same as above, **but need to override the check for existing features files**
-
-## 3. EcoTaxa packaging
+## EcoTaxa packaging
 
 For creating EcoTaxa .zip uploads (including images and TSV tables, with complete metadata), use a command such as the following:
 
 `seastar ifcb_to_ecotaxa -i raw/D20250810/*.hdr --operator "Sample Operator" --qcdby "Sample Supervisor" --project "Sample Project" --nonull --ship "Sample Ship" --depth 5 -o`
 
 NB: Many of these fields are optional (such as --operator). Run the command `seastar ifcb_to_ecotaxa --help` to see a breakdown of all options.
-
