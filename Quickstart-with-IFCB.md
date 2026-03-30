@@ -42,6 +42,6 @@ At times you may find it necessary to process an entire dataset all in one go. I
 
 For creating EcoTaxa .zip uploads (including images and TSV tables, with complete metadata), use a command such as the following:
 
-`seastar ifcb_to_ecotaxa -i raw/D20250810/*.hdr --operator "Sample Operator" --qcdby "Sample Supervisor" --project "Sample Project" --nonull --ship "Sample Ship" --depth 5 -o`
+`seastar ifcb_to_ecotaxa -i 2025/D20250810/*.hdr --operator "Sample Operator" --qcdby "Sample Supervisor" --project "Sample Project" --nonull --ship "Sample Ship" --depth 5 -o ecotaxa_upload.zip`
 
 NB: Many of these fields are optional (such as --operator). Run the command `seastar ifcb_to_ecotaxa --help` to see a breakdown of all options.
