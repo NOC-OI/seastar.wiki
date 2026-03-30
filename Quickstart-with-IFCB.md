@@ -4,15 +4,13 @@ Here we guide you through the basic process of getting SeaSTAR set up and runnin
 
 SeaStar can be used during research cruises to process IFCB data as you go. Ideally, images, blobs and features can be extracted roughly every hour to populate an IFCB Dashboard.
 
-The IFCB data will regularly copied over from the instrument to the ship's server and the backup laptop. You will need to know the path to one of those directories and have write privileges so that you can save the extracted images, blobs and features.
+The IFCB data should be regularly copied over from the instrument to the ship's server and the backup laptop. You will need to know the path to one of those directories and have write privileges so that you can save the extracted images, blobs and features.
 
 Example command line usage for feature extraction:
 
 `seastar ifcb_v4_features -i ifcbdatadir/*.hdr -o outputdir/`
 
 where `ifcbdatadir` is the directory where the IFCB data is saved, and `outputdir` is the directory where the extracted features will be saved. These can both be the same directory.
-
-While at sea, you should avoid re-extracting features for the whole dataset each time you run the feature extraction pipeline, as it will waste time and compute resources. In the ideal case, you will only extract features for those samples that have not been analysed yet. This functionality has been incorporated into a shell script (**ADD name of shell script here**)
 
 Assuming you have some IFCB data in a folder structure along the lines of:
 
@@ -36,7 +34,11 @@ features/
 $ seastar ifcb_v4_features -i 2025/D20250810/*.hdr -o features/D20250810/
 ```
 
+While at sea, you should avoid re-extracting features for the whole dataset each time you run the feature extraction pipeline, as it will waste time and compute resources. In the ideal case, you will only extract features for those samples that have not been analysed yet. This functionality has been incorporated into a shell script (**ADD name of shell script here**)
+
 ## 2. Full dataset processing
+
+At times you may find it necessary to process an entire dataset all in one go. In that case, the process is the same as above, **but need to override the check for existing features files**
 
 ## 3. EcoTaxa packaging
 
