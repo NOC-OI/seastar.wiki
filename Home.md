@@ -1,3 +1,3 @@
 Welcome to the SeaSTAR wiki!
 
-[Quickstart guide (IFCB)](Quickstart_with_IFCB)
+[Quickstart guide (IFCB)](Quickstart-with-IFCB)
