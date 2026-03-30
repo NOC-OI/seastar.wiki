@@ -42,3 +42,9 @@ At times you may find it necessary to process an entire dataset all in one go. I
 
 ## 3. EcoTaxa packaging
 
+For creating EcoTaxa uploads, use a command such as the following:
+```
+$ seastar ifcb_to_ecotaxa -i raw/D20250810/*.hdr ./metadata/A16N_metadata_filtered.csv --operator "Sample Operator" --qcdby "Sample Supervisor" --project "Sample Project" --nonull --ship "Sample Ship" --depth 5 -o
+```
+NB: Many of these fields are optional (such as --operator). Run the command "seastar ifcb_to_ecotaxa --help" to see a breakdown of all options.
+
