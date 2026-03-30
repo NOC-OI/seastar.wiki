@@ -30,9 +30,7 @@ features/
 ```
 
 ...you can extract features with a command like so:
-```
-$ seastar ifcb_v4_features -i 2025/D20250810/*.hdr -o features/D20250810/
-```
+`seastar ifcb_v4_features -i 2025/D20250810/*.hdr -o features/D20250810/`
 
 While at sea, you should avoid re-extracting features for the whole dataset each time you run the feature extraction pipeline, as it will waste time and compute resources. In the ideal case, you will only extract features for those samples that have not been analysed yet. This functionality has been incorporated into a shell script (**ADD name of shell script here**)
 
@@ -43,8 +41,8 @@ At times you may find it necessary to process an entire dataset all in one go. I
 ## 3. EcoTaxa packaging
 
 For creating EcoTaxa .zip uploads (including images and TSV tables, with complete metadata), use a command such as the following:
-```
-$ seastar ifcb_to_ecotaxa -i raw/D20250810/*.hdr ./metadata/A16N_metadata_filtered.csv --operator "Sample Operator" --qcdby "Sample Supervisor" --project "Sample Project" --nonull --ship "Sample Ship" --depth 5 -o
-```
+
+`seastar ifcb_to_ecotaxa -i raw/D20250810/*.hdr ./metadata/A16N_metadata_filtered.csv --operator "Sample Operator" --qcdby "Sample Supervisor" --project "Sample Project" --nonull --ship "Sample Ship" --depth 5 -o`
+
 NB: Many of these fields are optional (such as --operator). Run the command "seastar ifcb_to_ecotaxa --help" to see a breakdown of all options.
 
