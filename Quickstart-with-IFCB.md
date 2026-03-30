@@ -42,7 +42,7 @@ At times you may find it necessary to process an entire dataset all in one go. I
 
 ## 3. EcoTaxa packaging
 
-For creating EcoTaxa .zip uploads (including images and TSV tables), use a command such as the following:
+For creating EcoTaxa .zip uploads (including images and TSV tables, with full metadata), use a command such as the following:
 ```
 $ seastar ifcb_to_ecotaxa -i raw/D20250810/*.hdr ./metadata/A16N_metadata_filtered.csv --operator "Sample Operator" --qcdby "Sample Supervisor" --project "Sample Project" --nonull --ship "Sample Ship" --depth 5 -o
 ```
