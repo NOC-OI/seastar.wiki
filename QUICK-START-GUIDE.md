@@ -16,4 +16,4 @@ While at sea, you should avoid re-extracting features for the whole dataset each
 
 ## 2. Full dataset processing
 
-## 3. Ecotaxa packaging
+## 3. EcoTaxa packaging
