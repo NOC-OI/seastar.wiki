@@ -44,4 +44,29 @@ For creating EcoTaxa .zip uploads (including images and TSV tables, with complet
 
 `seastar ifcb_to_ecotaxa -i 2025/D20250810/*.hdr --operator "Sample Operator" --qcdby "Sample Supervisor" --project "Sample Project" --nonull --ship "Sample Ship" --depth 5 -o ecotaxa_upload.zip`
 
-NB: Many of these fields are optional (such as --operator). Run the command `seastar ifcb_to_ecotaxa --help` to see a breakdown of all options.
+*NB:* Many of these fields are optional (such as --operator). Run the command `seastar ifcb_to_ecotaxa --help` to see a breakdown of all options.
+
+### Adding metadata
+
+If you wish to add GPS or extra data to your EcoTaxa table, use a CSV file similar to below:
+
+```csv
+filename,lat,long,salinity,temperature
+D20230313T132115_IFCB138,-0.607970833333333,-24.999714,35.2883,28.28
+D20230313T134455_IFCB138,-0.546117166666667,-25.0007718333333,35.1289,28.2625
+D20230313T140834_IFCB138,-0.4840645,-24.9993855,35.5058,28.2551
+D20230313T143214_IFCB138,-0.421540166666667,-25.0002675,35.6497,28.1912
+D20230313T145316_IFCB138,-0.3675785,-24.9998725,35.7224,28.1706
+```
+
+Specify this CSV file as another input file (after `-i`). As an example the command might look like:
+
+`seastar ifcb_to_ecotaxa -i shipboard_metadata.csv 2025/D20250810/*.hdr --operator "Sample Operator" --qcdby "Sample Supervisor" --project "Sample Project" --nonull --ship "Sample Ship" --depth 5 -o ecotaxa_upload.zip`
+
+*NB:* SeaSTAR can accept various column names and will automatically correct them to the correct EcoTaxa column
+
+| EcoTaxa column | Matched names |
+| -- | -- |
+| sample_id | bin, filename |
+| sample_lat | lat, latitude |
+| sample_long | long, lon, longitude |
