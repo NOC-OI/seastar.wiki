@@ -21,37 +21,39 @@ where `ifcbdatadir` is the directory where the IFCB data is saved, and `outputdi
 Assuming you have some IFCB data in a folder structure along the lines of:
 
 ```
-2025/
-  D20250810/
-    D20250810T164958_IFCB225.adc
-    D20250810T164958_IFCB225.hdr
-    D20250810T164958_IFCB225.roi
-    D20250810T171346_IFCB225.adc
-    D20250810T171346_IFCB225.hdr
-    D20250810T171346_IFCB225.roi
-    D20250810T173732_IFCB225.adc
-blobs/
-features/
-  D20250810/
+ifcb_sn225_jc282_rebels2/
+  2025/
+    D20250810/
+      D20250810T164958_IFCB225.adc
+      D20250810T164958_IFCB225.hdr
+      D20250810T164958_IFCB225.roi
+      D20250810T171346_IFCB225.adc
+      D20250810T171346_IFCB225.hdr
+      D20250810T171346_IFCB225.roi
+      D20250810T173732_IFCB225.adc
+  blobs/
+  features/
+    D20250810/
 ```
 
 ...you can extract features with a command like so:
-`seastar ifcb_v4_features -i 2025/D20250810/*.hdr -o features/D20250810/`
+`seastar ifcb_v4_features -i ifcb_sn225_jc282_rebels2/2025/D20250810/*.hdr -o ifcb_sn225_jc282_rebels2/features/D20250810/`
 
-While at sea, you should avoid re-extracting features for the whole dataset each time you run the feature extraction pipeline, as it will waste time and compute resources. In the ideal case, you will only extract features for those samples that have not been analysed yet. This functionality has been incorporated into a shell script [extract_all_features.sh](https://github.com/NOC-OI/seastar/blob/main/examples/extract_all_features.sh)
+While at sea, you should avoid re-extracting features for the whole dataset each time you run the feature extraction pipeline, as it will waste time and compute resources. In the ideal case, you will only extract features for those samples that have not been analysed yet. This functionality has been incorporated into a shell script [extract_all_features.sh](https://github.com/NOC-OI/seastar/blob/main/examples/extract_all_features.sh).
 
-At times you may find it necessary to process an entire dataset all in one go. In that case, the process is the same as above, but there is no need to use a script to check for existing files.
+Use the shell script as so: `extract_all_features.sh ifcb_sn225_jc282_rebels2/`. This will process all days in all years, skipping any that have already been done. It will deposit feature files next to their corresponding ROI files, which is similar behaviour to the MATLAB code provided by the Sosik lab.
 
 ## EcoTaxa packaging
 
 For creating EcoTaxa .zip uploads (including images and TSV tables, with complete metadata), use a command such as the following:
 
+`seastar ifcb_to_ecotaxa -i <input_files> --operator <operator_name> --nonull --ship <ship_name> --depth <depth_in_metres> -o <output_zip_file>`
 
 A filled example for the data structure above would be:
 
-`seastar ifcb_to_ecotaxa -i 2025/D20250810/*.hdr --operator "Sample Operator" --qcdby "Sample Supervisor" --project "Sample Project" --nonull --ship "Sample Ship" --depth 5 -o ecotaxa_upload.zip`
+`seastar ifcb_to_ecotaxa -i ifcb_sn225_jc282_rebels2/2025/D20250810/*.hdr --operator "Sample Operator" --qcdby "Sample Supervisor" --project "Sample Project" --nonull --ship "Sample Ship" --depth 5 -o ifcb_sn225_jc282_rebels2/ecotaxa_upload.zip`
 
-*NB:* Many of these fields are optional (such as --operator). Run the command `seastar ifcb_to_ecotaxa --help` to see a breakdown of all options.
+*NB:* Many of these fields are optional (such as --operator). Run the command `seastar ifcb_to_ecotaxa --help` to see a breakdown of all options. Some features are switches rather than input data (e.g. --nonull skips zero-feature ROIs).
 
 ### Adding metadata
 
@@ -68,7 +70,7 @@ D20230313T145316_IFCB138,-0.3675785,-24.9998725,35.7224,28.1706
 
 Specify this CSV file as another input file (after `-i`). As an example the command might look like:
 
-`seastar ifcb_to_ecotaxa -i shipboard_metadata.csv 2025/D20250810/*.hdr --operator "Sample Operator" --qcdby "Sample Supervisor" --project "Sample Project" --nonull --ship "Sample Ship" --depth 5 -o ecotaxa_upload.zip`
+`seastar ifcb_to_ecotaxa -i ifcb_sn225_jc282_rebels2/shipboard_metadata.csv ifcb_sn225_jc282_rebels2/2025/D20250810/*.hdr --operator "Sample Operator" --qcdby "Sample Supervisor" --project "Sample Project" --nonull --ship "Sample Ship" --depth 5 -o ifcb_sn225_jc282_rebels2/ecotaxa_upload.zip`
 
 *NB:* SeaSTAR can accept various column names and will automatically correct them to the correct EcoTaxa column
 
