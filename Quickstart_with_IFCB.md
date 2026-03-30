@@ -12,3 +12,4 @@ Example command line usage for feature extraction:
 
 where `ifcbdatadir` is the directory where the IFCB data is saved, and `outputdir` is the directory where the extracted images, blobs and features shoudl be saved. These can both be the same directory.
 
+While at sea, you should avoid re-extracting features for the whole dataset each time you run the feature extraction pipeline, as it will waste time and compute resources. In the ideal case, you will only extract features for those samples that have not been analysed yet. This functionality has been incorporated into a shell script (**ADD name of shell script here**)
