@@ -1,6 +1,6 @@
-# QUICK START GUIDE
+Here we guide you through the basic process of getting SeaSTAR set up and running to analyse data either on a continual basis (e.g. while on a research cruise or while data is being collected from a mooring), or after a deployment when you might want to re-process an entire dataset in one go, or package it for upload to EcoTaxa for annotation.
 
-## Usage at sea
+## Process-as-you-go
 
 SeaStar can be used during research cruises to process IFCB data as you go. Ideally, images, blobs and features can be extracted roughly every hour to populate an IFCB Dashboard.
 
