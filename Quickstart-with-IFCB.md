@@ -55,7 +55,7 @@ For creating EcoTaxa .zip uploads (including images and TSV tables, with complet
 
 A filled example for the data structure above would be:
 
-`seastar ifcb_to_ecotaxa -i ifcb_sn225_jc282_rebels2/2025/D20250810/*.hdr --operator "Sample Operator" --qcdby "Sample Supervisor" --project "Sample Project" --nonull --ship "Sample Ship" --depth 5 -o ifcb_sn225_jc282_rebels2/ecotaxa_upload.zip`
+`seastar ifcb_to_ecotaxa -i ifcb_sn225_jc282_rebels2/2025/D20250810/*.hdr --operator "Sample Operator" --qcdby "Sample Supervisor" --project "Sample Project" --nonull --ship "Sample Ship" --depth 5 -o ifcb_sn225_jc282_rebels2/ecotaxa_upload_D20250810.zip`
 
 *NB:* Many of these fields are optional (such as --operator). Run the command `seastar ifcb_to_ecotaxa --help` to see a breakdown of all options. Some features are switches rather than input data (e.g. --nonull skips zero-feature ROIs).
 
@@ -74,7 +74,7 @@ D20230313T145316_IFCB138,-0.3675785,-24.9998725,35.7224,28.1706
 
 Specify this CSV file as another input file (after `-i`). As an example the command might look like:
 
-`seastar ifcb_to_ecotaxa -i ifcb_sn225_jc282_rebels2/shipboard_metadata.csv ifcb_sn225_jc282_rebels2/2025/D20250810/*.hdr --operator "Sample Operator" --qcdby "Sample Supervisor" --project "Sample Project" --nonull --ship "Sample Ship" --depth 5 -o ifcb_sn225_jc282_rebels2/ecotaxa_upload.zip`
+`seastar ifcb_to_ecotaxa -i ifcb_sn225_jc282_rebels2/shipboard_metadata.csv ifcb_sn225_jc282_rebels2/2025/D20250810/*.hdr --operator "Sample Operator" --qcdby "Sample Supervisor" --project "Sample Project" --nonull --ship "Sample Ship" --depth 5 -o ifcb_sn225_jc282_rebels2/ecotaxa_upload_D20250810.zip`
 
 *NB:* SeaSTAR can accept various column names and will automatically correct them to the correct EcoTaxa column
 
@@ -94,6 +94,6 @@ In the example from earlier:
 
 We need to add further data to the `<input_files>` parameter. An example, with metadata too would look like:
 
-`seastar ifcb_to_ecotaxa -i ifcb_sn225_jc282_rebels2/shipboard_metadata.csv ifcb_sn225_jc282_rebels2/2025/D20250810/*.hdr ifcb_sn225_jc282_rebels2/features/D20250810/*_feature_v4.csv --operator "Sample Operator" --qcdby "Sample Supervisor" --project "Sample Project" --nonull --ship "Sample Ship" --depth 5 -o ifcb_sn225_jc282_rebels2/ecotaxa_upload.zip`
+`seastar ifcb_to_ecotaxa -i ifcb_sn225_jc282_rebels2/shipboard_metadata.csv ifcb_sn225_jc282_rebels2/2025/D20250810/*.hdr ifcb_sn225_jc282_rebels2/features/D20250810/*_feature_v4.csv --operator "Sample Operator" --qcdby "Sample Supervisor" --project "Sample Project" --nonull --ship "Sample Ship" --depth 5 -o ifcb_sn225_jc282_rebels2/ecotaxa_upload_D20250810.zip`
 
 
