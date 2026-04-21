@@ -31,9 +31,13 @@ ifcb_sn225_jc282_rebels2/
       D20250810T171346_IFCB225.hdr
       D20250810T171346_IFCB225.roi
       D20250810T173732_IFCB225.adc
+      ...etc...
   blobs/
   features/
     D20250810/
+      D20250810T164958_IFCB225_feature_v4.csv
+      D20250810T171346_IFCB225_feature_v4.csv
+      ...etc...
 ```
 
 ...you can extract features with a command like so:
@@ -79,3 +83,17 @@ Specify this CSV file as another input file (after `-i`). As an example the comm
 | sample_id | bin, filename |
 | sample_lat | lat, latitude |
 | sample_long | long, lon, longitude |
+
+### Adding feature files
+
+You need to explicitly specify the *_feature_v4.csv files as inputs in order to have calculated features joined into the EcoTaxa table.
+
+In the example from earlier:
+
+`seastar ifcb_to_ecotaxa -i <input_files> --operator <operator_name> --nonull --ship <ship_name> --depth <depth_in_metres> -o <output_zip_file>`
+
+We need to add further data to the `<input_files>` parameter. An example, with metadata too would look like:
+
+`seastar ifcb_to_ecotaxa -i ifcb_sn225_jc282_rebels2/shipboard_metadata.csv ifcb_sn225_jc282_rebels2/2025/D20250810/*.hdr ifcb_sn225_jc282_rebels2/features/D20250810/*_feature_v4.csv --operator "Sample Operator" --qcdby "Sample Supervisor" --project "Sample Project" --nonull --ship "Sample Ship" --depth 5 -o ifcb_sn225_jc282_rebels2/ecotaxa_upload.zip`
+
+
