@@ -35,8 +35,8 @@ ifcb_sn225_jc282_rebels2/
   blobs/
   features/
     D20250810/
-      D20250810T164958_IFCB225_feature_v4.csv
-      D20250810T171346_IFCB225_feature_v4.csv
+      D20250810T164958_IFCB225_features_v4.csv
+      D20250810T171346_IFCB225_features_v4.csv
       ...etc...
 ```
 
@@ -86,7 +86,7 @@ Specify this CSV file as another input file (after `-i`). As an example the comm
 
 ### Adding feature files
 
-You need to explicitly specify the *_feature_v4.csv files as inputs in order to have calculated features joined into the EcoTaxa table.
+You need to explicitly specify the *_features_v4.csv files as inputs in order to have calculated features joined into the EcoTaxa table.
 
 In the example from earlier:
 
@@ -94,6 +94,6 @@ In the example from earlier:
 
 We need to add further data to the `<input_files>` parameter. An example, with metadata too would look like:
 
-`seastar ifcb_to_ecotaxa -i ifcb_sn225_jc282_rebels2/shipboard_metadata.csv ifcb_sn225_jc282_rebels2/2025/D20250810/*.hdr ifcb_sn225_jc282_rebels2/features/D20250810/*_feature_v4.csv --operator "Sample Operator" --qcdby "Sample Supervisor" --project "Sample Project" --nonull --ship "Sample Ship" --depth 5 -o ifcb_sn225_jc282_rebels2/ecotaxa_upload_D20250810.zip`
+`seastar ifcb_to_ecotaxa -i ifcb_sn225_jc282_rebels2/shipboard_metadata.csv ifcb_sn225_jc282_rebels2/2025/D20250810/*.hdr ifcb_sn225_jc282_rebels2/features/D20250810/*_features_v4.csv --operator "Sample Operator" --qcdby "Sample Supervisor" --project "Sample Project" --nonull --ship "Sample Ship" --depth 5 -o ifcb_sn225_jc282_rebels2/ecotaxa_upload_D20250810.zip`
 
 
