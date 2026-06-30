@@ -59,9 +59,9 @@ A filled example for the data structure above would be:
 
 *NB:* Many of these fields are optional (such as --operator). Run the command `seastar ifcb_to_ecotaxa --help` to see a breakdown of all options. Some features are switches rather than input data (e.g. --nonull skips zero-feature ROIs).
 
-### Adding metadata
+### Building a table with metadata
 
-If you wish to add GPS or extra data to your EcoTaxa table, use a CSV file similar to below:
+If you wish to include GPS or extra data in your EcoTaxa table, use a CSV file similar to below:
 
 ```csv
 filename,lat,long,salinity,temperature
@@ -84,9 +84,9 @@ Specify this CSV file as another input file (after `-i`). As an example the comm
 | sample_lat | lat, latitude |
 | sample_long | long, lon, longitude |
 
-### Adding feature files
+### Building a table with metadata and feature files
 
-You need to explicitly specify the *_features_v4.csv files as inputs in order to have calculated features joined into the EcoTaxa table.
+You need to explicitly specify the *_features_v4.csv files as inputs too in order to have calculated features joined into the EcoTaxa table.
 
 In the example from earlier:
 
@@ -96,4 +96,7 @@ We need to add further data to the `<input_files>` parameter. An example, with m
 
 `seastar ifcb_to_ecotaxa -i ifcb_sn225_jc282_rebels2/shipboard_metadata.csv ifcb_sn225_jc282_rebels2/2025/D20250810/*.hdr ifcb_sn225_jc282_rebels2/features/D20250810/*_features_v4.csv --operator "Sample Operator" --qcdby "Sample Supervisor" --project "Sample Project" --nonull --ship "Sample Ship" --depth 5 -o ifcb_sn225_jc282_rebels2/ecotaxa_upload_D20250810.zip`
 
+## Notes on how SeaSTAR works
+
+Every time you run a SeaSTAR command, it is entirely re-generating the output file specified. Incremental additions are intentionally not a feature due to the performance degradation resulting from read-write operations on a single TSV. Joining everything in one command lets SeaSTAR optimise the input data for improved performance.
 
