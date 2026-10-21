@@ -83,6 +83,8 @@ Specify this CSV file as another input file (after `-i`). As an example the comm
 | sample_id | bin, filename |
 | sample_lat | lat, latitude |
 | sample_long | long, lon, longitude |
+| sample_depth_min | depth_min |
+| sample_depth_max | depth_max |
 
 ### Building a table with metadata and feature files
 
